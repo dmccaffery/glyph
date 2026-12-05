@@ -123,4 +123,6 @@ orientation or `UIScreen`:
 - **Regular, iOS 27.0**: two equal panes in an `HStack`.
 
 Settings is a `Form`, so it has no panes: an `ArrangementView` never goes inside a `List` or `ScrollView`. The selected
-tab and History's window, scroll and scrub are `@SceneStorage`, so they survive a fold.
+tab and History's window are `@SceneStorage`, so they survive a fold and a relaunch. History's scroll and scrub live in
+an `@Observable` held by `HistoryView`, above the panes, so they survive a fold but not a relaunch: the app always opens
+on the latest readings. The scroll position is `@ObservationIgnored`, so scrolling never re-renders anything.

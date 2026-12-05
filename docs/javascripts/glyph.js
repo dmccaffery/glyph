@@ -188,6 +188,42 @@
             "</div>"
         );
     }
+    // The History chart: one capsule per `per` values from their low to their
+    // high, green in range, red when one went below and yellow when one went
+    // above, over the same band and alert rules. Drawn for a 1.6 aspect ratio,
+    // so the corners' ry is scaled to stay round under preserveAspectRatio="none".
+    function rangeChart(vals, per, o) {
+        o = o || {};
+        var n = Math.ceil(vals.length / per),
+            slot = W / n,
+            w = slot * 0.6,
+            rx = w / 2,
+            ry = rx * 0.8,
+            bars = "";
+        for (var i = 0; i < n; i++) {
+            var part = vals.slice(i * per, (i + 1) * per),
+                lo = Math.min.apply(null, part),
+                hi = Math.max.apply(null, part),
+                top = Number(y(hi)),
+                h = Math.max(Number(y(lo)) - top, 2 * ry),
+                kind = lo < TARGET.lo ? "lo" : hi > TARGET.hi ? "hi" : "in";
+            bars +=
+                '<rect class="bar bar--' + kind + '" x="' + (i * slot + (slot - w) / 2).toFixed(1) + '" width="' + w.toFixed(1) +
+                '" y="' + (top - (h - (Number(y(lo)) - top)) / 2).toFixed(1) + '" height="' + h.toFixed(1) +
+                '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) + '"/>';
+        }
+        return (
+            '<div class="gl-chart' + (o.tall ? " gl-chart--tall" : "") + '"><svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none">' +
+            '<rect class="band" x="0" width="' + W + '" y="' + y(TARGET.hi) + '" height="' + (y(TARGET.lo) - y(TARGET.hi)).toFixed(1) + '"/>' +
+            '<line class="rule rule--high" x1="0" x2="' + W + '" y1="' + y(ALERT.high) + '" y2="' + y(ALERT.high) + '"/>' +
+            '<line class="rule rule--low" x1="0" x2="' + W + '" y1="' + y(ALERT.low) + '" y2="' + y(ALERT.low) + '"/>' +
+            bars +
+            "</svg>" +
+            (o.scrub ? '<div class="gl-scrub"><b>' + o.scrub + "</b></div>" : "") +
+            (o.axis ? '<div class="axis">' + o.axis.map((a) => "<span>" + a + "</span>").join("") + "</div>" : "") +
+            "</div>"
+        );
+    }
     function rangeBar(p) {
         // p: [veryLow, low, in, high, veryHigh] as percentages
         return (
@@ -371,7 +407,7 @@
                 body:
                     '<div class="gl-seg"><span>3 h</span><span class="is-on">6 h</span><span>12 h</span><span>24 h</span></div>' +
                     '<div class="gl-ui-card" style="padding-top:1.9em">' +
-                    chart(vals, { tall: true, dot: false, scrub: "8.4 mmol/L · 08:35", axis: [clock(-360), clock(-240), clock(-120), clock(0)] }) +
+                    rangeChart(vals, 3, { tall: true, scrub: "7.9–8.6 mmol/L · 08:15–08:30", axis: [clock(-360), clock(-240), clock(-120), clock(0)] }) +
                     '<div style="height:1em"></div></div>' +
                     '<div class="gl-ui-card"><h5>Last 14 days</h5><div class="gl-rows">' +
                     '<div><span class="k">Average</span><span class="v">7.2 mmol/L</span></div>' +
@@ -382,7 +418,7 @@
                     rangeBar([1, 3, 78, 14, 4]) +
                     "</div>",
             }),
-            "The History tab: a scrollable chart with a window picker and a scrub callout, over 14-day statistics",
+            "The History tab: a scrollable range chart with a window picker and a scrub callout, over 14-day statistics",
         );
     }
     function agp() {

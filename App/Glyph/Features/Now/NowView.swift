@@ -27,13 +27,8 @@ struct NowView: View {
             SectionPanes {
                 CurrentReadingCard(current: pipeline.current, phase: controller.phase)
                 Card(title: "Last 3 hours") {
-                    GlucoseChart(
-                        points: points(within: 3 * 3600), unit: settings.unit, target: settings.target,
-                        lowThreshold: settings.alerts.low.isEnabled ? settings.alerts.low.threshold : nil,
-                        highThreshold: settings.alerts.high.isEnabled ? settings.alerts.high.threshold : nil,
-                        domain: Date.now.addingTimeInterval(-3 * 3600)...Date.now
-                    )
-                    .expandingHeight(aspectRatio: 2)
+                    RecentChart(points: points(within: 3 * 3600))
+                        .expandingHeight(aspectRatio: 2)
                 }
             } secondary: {
                 PaneStack {
@@ -55,6 +50,23 @@ struct NowView: View {
     private var todayReadings: [GlucoseReading] {
         let start = Calendar.current.startOfDay(for: .now)
         return readings.filter { $0.date >= start }
+    }
+}
+
+/// The last three hours, with a scrub callout. It owns the scrubbed time, so
+/// scrubbing re-renders the chart and not the rest of the screen.
+private struct RecentChart: View {
+    @Environment(AppSettings.self) private var settings
+    @State private var selection: Date?
+    var points: [GlucosePoint]
+
+    var body: some View {
+        GlucoseChart(
+            points: points, unit: settings.unit, target: settings.target,
+            lowThreshold: settings.alerts.low.isEnabled ? settings.alerts.low.threshold : nil,
+            highThreshold: settings.alerts.high.isEnabled ? settings.alerts.high.threshold : nil,
+            domain: Date.now.addingTimeInterval(-3 * 3600)...Date.now, selection: $selection
+        )
     }
 }
 

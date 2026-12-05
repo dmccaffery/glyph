@@ -20,8 +20,10 @@ local development. Its source is in `docs/`.
 ## What it does
 
 - **Now:** the current value in mmol/L or mg/dL, with a trend arrow, the change over 5 minutes and the time since the
-  reading. Below that are a three-hour chart, time in range today, the sensor's days left and the last 15 readings.
-- **History:** 14 days in a scrollable chart. You can pick a 3, 6, 12 or 24-hour window and scrub for exact values. It
+  reading. Below that are a three-hour chart you can scrub for exact values, time in range today, the sensor's days left
+  and the last 15 readings.
+- **History:** 14 days in a scrollable range chart: pick a 3, 6, 12 or 24-hour window, and each bar spans the low and
+  high of a slice of it, green in range, red if it went low and yellow if it went high. Scrub a bar for its values. It
   also shows 14-day statistics (average, GMI, time in, below and above range, CV) and an ambulatory glucose profile.
 - **Alerts:** urgent low, low, high, and falling or rising fast, each with its own snooze. A no-data alert fires even
   when Glyph isn't running. Alerts are time-sensitive, and critical once Apple grants that entitlement.

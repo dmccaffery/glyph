@@ -1,7 +1,7 @@
 ---
 description:
-    The History tab — fourteen days of readings in a scrollable, scrubbable chart, with average, GMI, time in ranges,
-    variability and an ambulatory glucose profile.
+    The History tab — fourteen days of readings in a scrollable, scrubbable range chart, with average, GMI, time in
+    ranges, variability and an ambulatory glucose profile.
 ---
 
 # History
@@ -15,22 +15,33 @@ it are for seeing the shape of the fortnight.
 ## The chart
 
 **Pick a window** with the control at the top: **3 h**, **6 h**, **12 h** or **24 h**. That's how much of the day fits
-across the screen. It opens on 6 hours.
+across the screen. It opens on 6 hours, at your latest reading.
 
-**Scroll sideways** to go back in time, as far as fourteen days.
+**Each bar is a slice of time**, from the lowest reading in it to the highest, as the Health app draws glucose. The
+slices follow the clock and keep about two dozen bars on screen:
 
-**Scrub** to read an exact value: touch and hold on the chart, then slide. A line follows your finger, with the value
-and time above it.
+| Window | Each bar   |
+| ------ | ---------- |
+| 3 h    | 10 minutes |
+| 6 h    | 15 minutes |
+| 12 h   | 30 minutes |
+| 24 h   | 1 hour     |
+
+A bar is **green** when every reading in it was in your target range, **red** when one went below it, and **yellow**
+when one went above it (a bar that did both is red: the low matters more).
+
+**Scroll sideways** to go back in time, as far as fourteen days. Scroll back to the right-hand end and the chart follows
+new readings again.
+
+**Scrub** to read a bar: touch and hold on the chart, then slide. A line follows your finger, with that bar's low and
+high and its times above it.
 
 Like the Now chart, it draws your target range as a green band, and your low and high alert thresholds as dashed lines
 while those alerts are on.
 
-Points on this chart are **five-minute averages**, which keeps fourteen days light enough to scroll smoothly. At the
-3-hour window that's still plenty of detail.
-
 </div>
 <figure class="gl-figure"><div data-gl-mock="history"></div><figcaption>
-Scrubbing the 6-hour window.
+Scrubbing the 6-hour window: 15-minute bars.
 </figcaption></figure>
 </div>
 

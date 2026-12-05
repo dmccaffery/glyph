@@ -37,14 +37,14 @@ Partly open, iOS keeps both panes clear of the crease. Lying flat, the panes may
 as one screen.
 
 **Folding keeps your place.** The tab you're on, and on History the window, the scroll position and the time you're
-scrubbing, all survive a fold or an unfold.
+scrubbing, all survive a fold or an unfold. Opening the app again starts History at your latest reading.
 
 ### What goes in which pane
 
 | Tab      | First pane                                      | Second pane                          |
 | -------- | ----------------------------------------------- | ------------------------------------ |
 | Now      | The current reading; the last 3 hours           | Today; Sensor; Recent readings       |
-| History  | Window picker; the scrollable chart             | 14-day statistics; the daily pattern |
+| History  | Window picker; the scrollable range chart       | 14-day statistics; the daily pattern |
 | Sensor   | State and Scan / Re-pair; Wear; Before you scan | Sensor details; Bluetooth; Debug     |
 | Settings | One form, no panes                              |                                      |
 

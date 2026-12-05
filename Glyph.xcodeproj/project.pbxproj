@@ -26,6 +26,7 @@
 		5F038F2D70855E261B2DD2A0 /* ReadingPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9429ECFF89175B25F548712A /* ReadingPipeline.swift */; };
 		61E86A811E26D763E5BC5CDD /* GlyphApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41E005BC20D0C077396A402F /* GlyphApp.swift */; };
 		702D57583A22C3FAF356D412 /* GlyphWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 83ADFEF8E590D25977F64081 /* GlyphWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		74FBFCF3060C965EE37657C2 /* GlucoseRangeChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A6E441CFA0643A5594EC55A /* GlucoseRangeChart.swift */; };
 		7628AB482F4A656530F0A8EA /* CalibrationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1FB71649C4235BC3AC7752C /* CalibrationCard.swift */; };
 		771821B898ED3310022867DC /* GlyphWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECA2616DB82CECB861A1BE5A /* GlyphWidgetsBundle.swift */; };
 		8266B413DAA33795B17919B5 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A33FB4BF225FD264DE6B3FCD /* SwiftUI.framework */; };
@@ -95,6 +96,7 @@
 		1260A031995ED81839F4126E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		1C9814CB83865A2C674C52AB /* AppGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroup.swift; sourceTree = "<group>"; };
 		30BE926DCDC3C853DA3729E9 /* AdaptiveRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveRoot.swift; sourceTree = "<group>"; };
+		3A6E441CFA0643A5594EC55A /* GlucoseRangeChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlucoseRangeChart.swift; sourceTree = "<group>"; };
 		3F792E5C3D353F2FCD8C0FD6 /* HealthKitWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitWriter.swift; sourceTree = "<group>"; };
 		41E005BC20D0C077396A402F /* GlyphApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlyphApp.swift; sourceTree = "<group>"; };
 		43786188CDFB7F6C37769C7C /* LaunchOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchOptions.swift; sourceTree = "<group>"; };
@@ -360,6 +362,7 @@
 			isa = PBXGroup;
 			children = (
 				EA23B2FC844C0D4934D86D43 /* AGPChart.swift */,
+				3A6E441CFA0643A5594EC55A /* GlucoseRangeChart.swift */,
 			);
 			path = Charts;
 			sourceTree = "<group>";
@@ -558,6 +561,7 @@
 				A9121F72974DA1C55CEA6A9E /* FrameCapture.swift in Sources */,
 				FDB96BFBCFB2836978D26760 /* GlucoseActivityAttributes.swift in Sources */,
 				CEE11D37BBF6AFDF07E776F6 /* GlucoseChart.swift in Sources */,
+				74FBFCF3060C965EE37657C2 /* GlucoseRangeChart.swift in Sources */,
 				BE5257490EF839C12818CD12 /* GlucoseStyle.swift in Sources */,
 				61E86A811E26D763E5BC5CDD /* GlyphApp.swift in Sources */,
 				18BB6D7F82D64AB18D15F756 /* HealthKitWriter.swift in Sources */,

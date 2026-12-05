@@ -78,6 +78,9 @@ If the sensor isn't streaming, a line in orange under the value says why:
 A line chart of every reading from the last three hours. The **green band** is your target range. The **dashed lines**
 are your low and high alert thresholds, drawn only while those alerts are on, so you can see how close you came.
 
+**Scrub** to read an exact value: touch the chart and slide. A line follows your finger, with the value and time above
+it.
+
 ## Today
 
 Your **time in range** since midnight, as a percentage, with a bar that splits the day into five bands:

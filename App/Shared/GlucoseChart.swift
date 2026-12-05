@@ -11,8 +11,9 @@ nonisolated struct GlucosePoint: Identifiable, Hashable, Sendable {
     var id: Date { date }
 }
 
-/// The one glucose chart: the app's Now and History charts, the widget
-/// sparkline and the Live Activity share it, differing by ``Style``.
+/// The glucose line chart: the app's Now chart, the widget sparkline and the
+/// Live Activity share it, differing by ``Style``. History draws ranges
+/// instead, with `GlucoseRangeChart`.
 ///
 /// Values are stored in mg/dL and plotted in the display unit. The target
 /// band is a full-width rectangle, the alert thresholds are dashed rules,
@@ -100,8 +101,8 @@ struct GlucoseChart: View {
             GlucoseChartDescriptor(points: points, unit: unit, target: target))
     }
 
-    /// Points are drawn for up to a day of five-minute data; beyond that
-    /// (a scrollable fortnight) the line alone keeps scrolling smooth.
+    /// Points are drawn for up to a day of five-minute data; beyond that the
+    /// line alone keeps rendering cheap.
     private var showsPoints: Bool { style != .sparkline && points.count <= 800 }
 
     /// Plotted values stay inside the sensor's reporting range.

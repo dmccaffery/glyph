@@ -1322,6 +1322,16 @@ body:has(.gl) .md-main__inner {
     stroke-width: 1.5;
     vector-effect: non-scaling-stroke;
 }
+/* the History chart's range bars */
+.gl-chart .bar--in {
+    fill: var(--gl-ios-green);
+}
+.gl-chart .bar--hi {
+    fill: var(--gl-ios-yellow);
+}
+.gl-chart .bar--lo {
+    fill: var(--gl-ios-red);
+}
 .gl-chart .p95 {
     fill: var(--gl-ios-tint);
     opacity: 0.14;

@@ -9,14 +9,14 @@ import SwiftUI
 /// median line over the 25–75 % and 5–95 % percentile bands.
 struct AGPChart: View {
     @Environment(AppSettings.self) private var settings
-    var readings: [(date: Date, mgdL: Double)]
+    /// From ``AGPProfile/compute(_:slotMinutes:minimumCount:calendar:)``.
+    var profile: [AGPBucket]
 
     /// A fixed day the slots are plotted on, so the x axis reads as times.
     private static let referenceDay = Calendar.current.startOfDay(for: Date(timeIntervalSinceReferenceDate: 0))
 
     var body: some View {
-        let buckets = AGPProfile.compute(readings)
-        if buckets.isEmpty {
+        if profile.isEmpty {
             Text("Not enough readings yet").foregroundStyle(.secondary)
         } else {
             Chart {
@@ -26,7 +26,7 @@ struct AGPChart: View {
                 )
                 .foregroundStyle(.green.opacity(0.1))
 
-                ForEach(buckets) { bucket in
+                ForEach(profile) { bucket in
                     AreaMark(
                         x: .value("Time", time(bucket)),
                         yStart: .value("5th percentile", unit.value(fromMgdL: bucket.p5)),

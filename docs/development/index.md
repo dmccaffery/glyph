@@ -64,7 +64,9 @@ CI is split in two:
   that `Glyph.xcodeproj` still matches `project.yml`.
 - **Xcode Cloud** builds and tests the app on pull requests, sends merges to `main` to TestFlight, and builds `v*` tags
   for the App Store. Its workflows live in App Store Connect, not in the repository; only its hooks in `ci_scripts/` do.
-  Xcode Cloud sets the build number itself.
+  Xcode Cloud sets the build number itself. Pull requests and `main` build only when something the build reads changes
+  (`App/`, `Sources/`, `Tests/`, `ci_scripts/`, `Glyph.xcodeproj/`, `design/app-icon/`, `Package.swift`,
+  `Package.resolved`), so docs, workflow and toolchain bumps don't start one. Tags always build.
 
 Releases are cut by release-please from [Conventional Commits](https://www.conventionalcommits.org/), which also bumps
 the app's marketing version in `App/Config/Version.xcconfig`.

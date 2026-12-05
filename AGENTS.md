@@ -18,7 +18,10 @@ personal software, not a medical device.
   - **GitHub Actions** (`.github/workflows/ci.yaml`) runs the gates that need no Xcode: lint, package build and tests on
     Linux, and the XcodeGen drift check.
   - **Xcode Cloud** builds and tests the app on pull requests, sends merges to `main` to TestFlight, and builds `v*`
-    tags for the App Store. Its workflows live in App Store Connect, managed through the API, not in the repo.
+    tags for the App Store. Its workflows live in App Store Connect, managed through the API, not in the repo. The
+    pull-request and TestFlight workflows start only when a build input changes: `App/`, `Sources/`, `Tests/`,
+    `ci_scripts/`, `Glyph.xcodeproj/`, `design/app-icon/`, `Package.swift` or `Package.resolved`. If you add a path
+    the build reads, add it to both workflows' files-and-folders rule too. Tag builds always run.
 - The other workflows in `.github/workflows/` are thin callers of `bitwise-media-group/github-workflows`, pinned by SHA:
   `release` (release-please and the docs site), `security` (CodeQL over the workflows only, since Swift needs macOS),
   `merge` and `merge-review-ack` (the signed fast-forward `/merge` and `/auto-merge`), `renovate` and `add-to-project`.
